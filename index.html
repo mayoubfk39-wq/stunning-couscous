@@ -165,38 +165,7 @@ footer {
 </footer>
 
 </div>
-<script>
-  
-function sendMessage() {
-  const input = document.getElementById("message");
-  const chat = document.getElementById("chat");
-  const welcome = document.getElementById("welcome");
 
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  welcome.style.display = "none";
-
-  const userMessage = document.createElement("div");
-  userMessage.className = "message user";
-  userMessage.textContent = text;
-  chat.appendChild(userMessage);
-
-  input.value = "";
-
-  const reply = document.createElement("div");
-  reply.className = "message bot";
-  reply.textContent =
-    "Welcome to Ayoub AI! Your message has been received. The AI connection will be added in the next development stage.";
-
-  chat.appendChild(reply);
-
-  window.scrollTo({
-    top: document.body.scrollHeight,
-    behavior: "smooth"
-  });
-}
 
 document.getElementById("message")
 .addEventListener("keydown", function(event) {
@@ -206,6 +175,7 @@ document.getElementById("message")
 });
   
 </script>
+
 
 </body>
 </html>
