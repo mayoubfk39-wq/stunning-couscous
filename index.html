@@ -166,16 +166,15 @@ footer {
 
 </div>
 
-</script>
-  HTML
-
 <script>
 async function sendMessage() {
+
   const input = document.getElementById("message");
   const chat = document.getElementById("chat");
   const welcome = document.getElementById("welcome");
 
   const text = input.value.trim();
+
   if (!text) return;
 
   welcome.style.display = "none";
@@ -193,6 +192,7 @@ async function sendMessage() {
   chat.appendChild(reply);
 
   try {
+
     const response = await fetch(
       "https://ayoub-ai.mayoubfk39.workers.dev",
       {
@@ -200,37 +200,48 @@ async function sendMessage() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({
+          message: text
+        })
       }
     );
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.details || data.error || "Request failed");
+      throw new Error(
+        data.details || data.error || "Request failed"
+      );
     }
 
-    reply.textContent = data.reply || "No reply received.";
+    reply.textContent =
+      data.reply || "No reply received.";
 
   } catch (error) {
-    reply.textContent = "Connection error: " + error.message;
+
+    reply.textContent =
+      "Connection error: " + error.message;
+
   }
 
   window.scrollTo({
     top: document.body.scrollHeight,
     behavior: "smooth"
   });
+
 }
 
 document.getElementById("message")
 .addEventListener("keydown", function(event) {
+
   if (event.key === "Enter") {
     sendMessage();
   }
-});
-    </script>
-  
 
+});
+
+</script>
 
 </body>
-</html>
+  </html>
+    
